@@ -1,0 +1,75 @@
+import { useStoredMap, useStoredSet } from '@/composables/stored';
+import { type RawPost, Post } from '@/models/post';
+import { timeout } from '@/utils/async';
+import { defineStore } from 'pinia';
+import {
+  type MaybeRefOrGetter,
+  type Reactive,
+  reactive,
+  ref,
+  toValue,
+  watch,
+} from 'vue';
+
+export const useStorePosts = defineStore('posts', () => {
+  const rootPostIds = useStoredSet<string>('root-post-ids');
+  const rawPosts = useStoredMap<Map<string, RawPost>>('posts');
+
+  const posts = ref(new Map<string, Post>());
+  for (const [id, post] of rawPosts.value) {
+    posts.value.set(id, Post.fromData(post));
+  }
+
+  watch(
+    posts,
+    newPosts => {
+      rawPosts.value.clear();
+      for (const [id, post] of newPosts) {
+        rawPosts.value.set(id, Post.toData(post));
+      }
+    },
+    { deep: true },
+  );
+
+  async function getPost(postId: string): Promise<Post> {
+    await timeout(300 * Math.random());
+    const post = posts.value.get(postId);
+
+    if (!post) throw new Error(`Пост с ID ${postId} не найден`);
+
+    return post;
+  }
+
+  function getPosts(postIds: Set<string>): Promise<Post[]> {
+    const postIdArr = [...postIds];
+    const promises = postIdArr.map(getPost);
+    return Promise.all(promises);
+  }
+
+  function usePosts(ids: MaybeRefOrGetter<Set<string>>): Reactive<Post[]> {
+    const posts = reactive<Post[]>([]);
+    watch(
+      () => toValue(ids),
+      newIds => {
+        getPosts(newIds).then(data => {
+          posts.length = 0;
+          posts.push(...data);
+        });
+      },
+      { immediate: true, deep: true },
+    );
+    return posts;
+  }
+
+  function addPost(post: Post, container?: Set<string>) {
+    posts.value.set(post.id, post);
+    (container ?? rootPostIds.value).add(post.id);
+  }
+
+  function deletePost(post: Post, container?: Set<string>) {
+    posts.value.delete(post.id);
+    (container ?? rootPostIds.value).delete(post.id);
+  }
+
+  return { rootPostIds, addPost, deletePost, usePosts, getPost };
+});

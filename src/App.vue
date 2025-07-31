@@ -1,15 +1,16 @@
 <script setup lang="ts">
-  import { useStorePosts } from '@/stores/posts';
-
-  const storePosts = useStorePosts();
-  const posts = storePosts.posts;
+  import VFooter from './components/VFooter.vue';
+  import VHeader from './components/VHeader.vue';
 </script>
 
 <template>
-  <div>
-    <button @click="posts.push(Math.random())">Add</button>
+  <div class="flex flex-col min-h-screen">
+    <VHeader @go-home="$router.push('/')" />
+    <div class="max-w-200 my-10 mx-auto grow">
+      <RouterView />
+    </div>
+    <VFooter />
   </div>
-  {{ posts }}
 </template>
 
 <style lang="scss"></style>
