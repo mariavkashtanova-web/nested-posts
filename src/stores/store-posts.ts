@@ -61,14 +61,30 @@ export const useStorePosts = defineStore('posts', () => {
     return posts;
   }
 
-  function addPost(post: Post, container?: Set<string>) {
+  async function addPost(post: Post) {
     posts.value.set(post.id, post);
-    (container ?? rootPostIds.value).add(post.id);
+    const parentPost = post.parentPostId
+      ? await getPost(post.parentPostId)
+      : null;
+    (parentPost?.childPostIds ?? rootPostIds.value).add(post.id);
   }
 
-  function deletePost(post: Post, container?: Set<string>) {
+  async function deleteChildPosts(post: Post) {
+    if (!post.childPostIds.size) return;
+
+    const proximateChildren = await getPosts(post.childPostIds);
+    proximateChildren.forEach(deleteChildPosts);
+    post.childPostIds.forEach(id => posts.value.delete(id));
+  }
+
+  async function deletePost(post: Post) {
+    deleteChildPosts(post);
+
     posts.value.delete(post.id);
-    (container ?? rootPostIds.value).delete(post.id);
+    const parentPost = post.parentPostId
+      ? await getPost(post.parentPostId)
+      : null;
+    (parentPost?.childPostIds ?? rootPostIds.value).delete(post.id);
   }
 
   return { rootPostIds, addPost, deletePost, usePosts, getPost };

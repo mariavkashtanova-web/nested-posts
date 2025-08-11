@@ -4,7 +4,7 @@
   import { useStorePosts } from '@/stores/store-posts';
   import { ref, watchEffect } from 'vue';
 
-  const { getPost } = useStorePosts();
+  const { getPost, deletePost } = useStorePosts();
 
   const { postId } = defineProps<{
     postId: string;
@@ -19,6 +19,12 @@
   <PostDisplay
     v-if="post"
     :post="post"
+    @delete="
+      deletePost(post);
+      $router.push('/');
+    "
+    @edit="$router.push(`/${post.id}/edit`)"
+    @add-child="$router.push(`/${post.id}/new`)"
   />
 </template>
 

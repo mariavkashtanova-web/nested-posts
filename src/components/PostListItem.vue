@@ -16,8 +16,16 @@
 </script>
 
 <template>
-  <li>
-    <p @click="$router.push(`/${post.id}`)">{{ post.name }}</p>
+  <li class="relative">
+    <p
+      :class="{
+        'before:block before:absolute before:size-5 before:top-[3px] before:-left-5  before:bg-[url(/caret.svg)]':
+          post.childPostIds.size,
+      }"
+      @click="$router.push(`/${post.id}`)"
+    >
+      {{ post.name }}
+    </p>
     <PostList
       v-if="post.childPostIds.size"
       :post-ids="post.childPostIds"

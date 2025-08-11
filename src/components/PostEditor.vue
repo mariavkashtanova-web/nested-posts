@@ -10,6 +10,8 @@
     save: [post: Post];
   }>();
 
+  const { parentPostId } = defineProps<{ parentPostId?: string }>();
+
   function cancel() {
     emit('cancel');
   }
@@ -19,7 +21,7 @@
     emit('save', newPost.value);
   }
 
-  const newPost = ref(new Post({ name: '', text: '' }));
+  const newPost = ref(new Post({ name: '', text: '', parentPostId }));
 
   const savedPost = defineModel<Post>();
 
