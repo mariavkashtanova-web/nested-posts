@@ -9,7 +9,6 @@
 <template>
   <div>
     <PostList :post-ids="rootPostIds" />
-    <br />
     <VButton @click="$router.push('/new')">Добавить новый пост</VButton>
   </div>
 </template>

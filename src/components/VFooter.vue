@@ -7,7 +7,7 @@
   <footer
     class="flex flex-col justify-center items-center min-h-10 bg-amber-50"
   >
-    <p class="mx-10">{{ footerText }}</p>
+    <p class="mx-10 text-center">{{ footerText }}</p>
   </footer>
 </template>
 
