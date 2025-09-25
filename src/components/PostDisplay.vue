@@ -8,7 +8,10 @@
     edit: [post: Post];
     'add-child': [post: Post];
     delete: [post: Post];
+    'mark-read': [];
   }>();
+
+  emit('mark-read');
 </script>
 
 <template>

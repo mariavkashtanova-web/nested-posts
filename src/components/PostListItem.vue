@@ -21,7 +21,10 @@
       }"
       @click.self="listExpanded = !listExpanded"
     >
-      <div @click="$router.push(`/${post.id}`)">
+      <div
+        :class="{ 'text-orange-500': post.isRead }"
+        @click="$router.push(`/${post.id}`)"
+      >
         {{ post.name }}
       </div>
     </div>

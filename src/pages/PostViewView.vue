@@ -25,6 +25,7 @@
     "
     @edit="$router.push(`/${post.id}/edit`)"
     @add-child="$router.push(`/${post.id}/new`)"
+    @mark-read="post.isRead = true"
   />
 </template>
 

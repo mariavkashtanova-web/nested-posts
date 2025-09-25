@@ -4,6 +4,7 @@ export type RawPost = {
   id?: string;
   name: string;
   text: string;
+  isRead: boolean;
   childPostIds?: string[];
   parentPostId?: string;
 };
@@ -12,6 +13,7 @@ export class Post {
   public id: string;
   public name: string;
   public text: string;
+  public isRead: boolean;
   public childPostIds: Set<string>;
   public parentPostId?: string;
 
@@ -19,6 +21,7 @@ export class Post {
     this.id = data.id ?? createId();
     this.name = data.name;
     this.text = data.text;
+    this.isRead = data.isRead;
     this.childPostIds = new Set(data.childPostIds);
     this.parentPostId = data.parentPostId;
   }

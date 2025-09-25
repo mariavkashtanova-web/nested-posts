@@ -21,7 +21,9 @@
     emit('save', newPost.value);
   }
 
-  const newPost = ref(new Post({ name: '', text: '', parentPostId }));
+  const newPost = ref(
+    new Post({ name: '', text: '', parentPostId, isRead: false }),
+  );
 
   const savedPost = defineModel<Post>();
 
