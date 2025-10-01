@@ -9,7 +9,11 @@
 <template>
   <div>
     <PostList :post-ids="rootPostIds" />
-    <VButton @click="$router.push('/new')">Добавить новый пост</VButton>
+    <VButton
+      class="sticky bottom-5 mt-2.5"
+      @click="$router.push('/new')"
+      >Добавить новый пост</VButton
+    >
   </div>
 </template>
 

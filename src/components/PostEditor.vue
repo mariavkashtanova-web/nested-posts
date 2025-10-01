@@ -42,12 +42,11 @@
     v-model="newPost.name"
     placeholder="Введите заголовок поста"
   />
-  <br />
   <VTextArea
     v-model="newPost.text"
     placeholder="Введите текст поста"
+    class="mb-3 mt-1"
   />
-  <br />
   <VButton @click="save">Сохранить</VButton>
   <VButton @click="cancel">Отмена</VButton>
 </template>

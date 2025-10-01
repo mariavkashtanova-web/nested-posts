@@ -9,7 +9,7 @@
   }>();
 
   const { rootPostIds, usePosts } = useStorePosts();
-  const currentPosts = usePosts(postIds ?? rootPostIds);
+  const currentPosts = usePosts(() => postIds ?? rootPostIds);
 </script>
 
 <template>

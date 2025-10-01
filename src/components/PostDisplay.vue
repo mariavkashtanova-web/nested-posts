@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import type { Post } from '@/models/post';
+  import { watch } from 'vue';
   import PostList from './PostList.vue';
   import VButton from './VButton.vue';
 
@@ -11,7 +12,11 @@
     'mark-read': [];
   }>();
 
-  emit('mark-read');
+  watch(
+    () => post,
+    () => emit('mark-read'),
+    { immediate: true },
+  );
 </script>
 
 <template>
