@@ -13,6 +13,13 @@
   const post = ref<null | Post>(null);
 
   watchEffect(async () => (post.value = await getPost(postId)));
+
+  const { notifyAboutChangingUnreadChildrenCount } = useStorePosts();
+
+  function markRead(post: Post) {
+    notifyAboutChangingUnreadChildrenCount('decrease', post);
+    post.isRead = true;
+  }
 </script>
 
 <template>
@@ -25,7 +32,7 @@
     "
     @edit="$router.push(`/${post.id}/edit`)"
     @add-child="$router.push(`/${post.id}/new`)"
-    @mark-read="post.isRead = true"
+    @mark-read="markRead(post)"
   />
 </template>
 

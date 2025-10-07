@@ -61,12 +61,28 @@ export const useStorePosts = defineStore('posts', () => {
     return posts;
   }
 
+  async function notifyAboutChangingUnreadChildrenCount(
+    action: 'increase' | 'decrease',
+    post: Post,
+  ): Promise<void> {
+    if (!post.parentPostId) return;
+    const parentPost = await getPost(post.parentPostId);
+    if (action === 'increase') {
+      ++parentPost.unreadChildPostAmount;
+    } else {
+      --parentPost.unreadChildPostAmount;
+    }
+    await notifyAboutChangingUnreadChildrenCount(action, parentPost);
+  }
+
   async function addPost(post: Post) {
     posts.value.set(post.id, post);
     const parentPost = post.parentPostId
       ? await getPost(post.parentPostId)
       : null;
     (parentPost?.childPostIds ?? rootPostIds.value).add(post.id);
+
+    await notifyAboutChangingUnreadChildrenCount('increase', post);
   }
 
   async function deleteChildPosts(post: Post) {
@@ -80,6 +96,9 @@ export const useStorePosts = defineStore('posts', () => {
   async function deletePost(post: Post) {
     deleteChildPosts(post);
 
+    if (!post.isRead)
+      await notifyAboutChangingUnreadChildrenCount('decrease', post);
+
     posts.value.delete(post.id);
     const parentPost = post.parentPostId
       ? await getPost(post.parentPostId)
@@ -87,5 +106,12 @@ export const useStorePosts = defineStore('posts', () => {
     (parentPost?.childPostIds ?? rootPostIds.value).delete(post.id);
   }
 
-  return { rootPostIds, addPost, deletePost, usePosts, getPost };
+  return {
+    rootPostIds,
+    addPost,
+    deletePost,
+    usePosts,
+    getPost,
+    notifyAboutChangingUnreadChildrenCount,
+  };
 });

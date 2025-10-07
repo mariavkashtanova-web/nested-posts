@@ -20,7 +20,6 @@
       }
     "
   />
-  <!-- TODO: как вызвать $router.back вне тела коллбэка? -->
 </template>
 
 <style lang="scss"></style>
