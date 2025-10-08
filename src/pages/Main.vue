@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import ComponentForTesting from '@/components/ComponentForTesting.vue';
   import PostList from '@/components/PostList.vue';
   import VButton from '@/components/VButton.vue';
   import { useStorePosts } from '@/stores/store-posts';
@@ -15,6 +16,7 @@
       >Добавить новый пост</VButton
     >
   </div>
+  <ComponentForTesting />
 </template>
 
 <style lang="scss"></style>
