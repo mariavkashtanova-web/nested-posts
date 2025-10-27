@@ -14,11 +14,10 @@
 
   watchEffect(async () => (post.value = await getPost(postId)));
 
-  const { notifyAboutChangingUnreadChildrenCount } = useStorePosts();
+  const { isReadToggle } = useStorePosts();
 
   function markRead(post: Post) {
-    notifyAboutChangingUnreadChildrenCount('decrease', post);
-    post.isRead = true;
+    if (!post.isRead) isReadToggle(post);
   }
 </script>
 

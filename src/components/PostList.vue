@@ -8,7 +8,7 @@
     isCollapsed?: boolean;
   }>();
 
-  const { rootPostIds, usePosts } = useStorePosts();
+  const { rootPostIds, usePosts, deletePost, isReadToggle } = useStorePosts();
   const currentPosts = usePosts(() => postIds ?? rootPostIds);
 </script>
 
@@ -20,6 +20,9 @@
         :key="post.id"
         class="mx-10"
         :post="post"
+        @delete="deletePost(post)"
+        @add-child="$router.push(`/${post.id}/new`)"
+        @is-read-toggle="isReadToggle(post)"
       />
     </ul>
   </TransitionHeight>

@@ -75,6 +75,14 @@ export const useStorePosts = defineStore('posts', () => {
     await notifyAboutChangingUnreadChildrenCount(action, parentPost);
   }
 
+  async function isReadToggle(post: Post) {
+    post.isRead = !post.isRead;
+    notifyAboutChangingUnreadChildrenCount(
+      post.isRead ? 'decrease' : 'increase',
+      post,
+    );
+  }
+
   async function addPost(post: Post) {
     posts.value.set(post.id, post);
     const parentPost = post.parentPostId
@@ -112,6 +120,6 @@ export const useStorePosts = defineStore('posts', () => {
     deletePost,
     usePosts,
     getPost,
-    notifyAboutChangingUnreadChildrenCount,
+    isReadToggle,
   };
 });

@@ -3,6 +3,7 @@ import PostEditView from '@/pages/PostEditView.vue';
 import PostNew from '@/pages/PostNew.vue';
 import PostView from '@/pages/PostView.vue';
 import PostViewView from '@/pages/PostViewView.vue';
+import TestingPage from '@/pages/TestingPage.vue';
 import { createRouter, createWebHistory } from 'vue-router';
 
 const router = createRouter({
@@ -26,6 +27,11 @@ const router = createRouter({
         { path: 'edit', component: PostEditView },
         { path: 'new', component: PostNew, props: true },
       ],
+    },
+    // TODO: удалить страничку для тестов, когда проект будет завершен
+    {
+      path: '/testingPage',
+      component: TestingPage,
     },
   ],
 });
