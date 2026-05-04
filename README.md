@@ -1,44 +1,38 @@
-# nested-posts
+# Nested Posts
 
-This template should help get you started developing with Vue 3 in Vite.
+A Vue 3 app for writing and browsing threaded posts. Posts can nest infinitely - each one can have children, which can have children, and so on. There's read/unread tracking that bubbles up the tree, a right-click context menu, and everything persists in localStorage so nothing is lost on reload.
 
-## Recommended IDE Setup
+## What's inside
 
-[VSCode](https://code.visualstudio.com/) +
-[Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and
-disable Vetur).
+**Recursive components** - `PostDisplay` and `PostList` render child posts by calling themselves, so the nesting has no hardcoded depth limit.
 
-## Type Support for `.vue` Imports in TS
+**Custom persistence composables** - `useStored`, `useStoredSet`, and `useStoredMap` in `src/composables/stored.ts` keep Vue reactive state synced to localStorage automatically. They share an in-memory cache so the same key isn't read from storage twice.
 
-TypeScript cannot handle type information for `.vue` imports by default, so we
-replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need
-[Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make
-the TypeScript language service aware of `.vue` types.
+**Pinia store with a tree structure** - posts live in a `Map` keyed by ID. Deleting a post recursively cleans up its descendants. Toggling read state walks up the ancestor chain and updates unread counts along the way.
 
-## Customize configuration
+**Native HTML Popover API** - `VPopover.vue` wraps the browser's built-in `popover` attribute. The context menu uses CSS Anchor Positioning (`anchor-name` / `position-anchor`) for placement.
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+**`provide` / `inject` for expand state** - rather than threading expand/collapse props down through multiple levels, `PostListItem` provides the state and deeply nested children inject it.
 
-## Project Setup
+**`defineModel`** - form inputs and `PostEditor` use Vue 3.4's `defineModel` macro for two-way binding.
+
+## Stack
+
+- Vue 3
+- TypeScript
+- Pinia
+- Vue Router 4
+- Tailwind CSS 4
+- Vite 5
+
+## Setup
 
 ```sh
 pnpm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 pnpm dev
 ```
 
-### Type-Check, Compile and Minify for Production
-
 ```sh
-pnpm build
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
+pnpm build   # type-check + production build
 pnpm lint
 ```
