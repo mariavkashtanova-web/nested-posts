@@ -10,16 +10,16 @@
 </script>
 
 <template>
+  <slot
+    name="switcher"
+    :show="show"
+  ></slot>
   <div
     ref="pop"
     popover="auto"
   >
     <slot name="content"></slot>
   </div>
-  <slot
-    name="switcher"
-    :show="show"
-  ></slot>
 </template>
 
 <style lang="scss"></style>
