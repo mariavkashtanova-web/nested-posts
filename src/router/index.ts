@@ -28,7 +28,7 @@ const router = createRouter({
         { path: 'new', component: PostNew, props: true },
       ],
     },
-    // TODO: удалить страничку для тестов, когда проект будет завершен
+    // TODO: remove test page when project is done
     {
       path: '/testingPage',
       component: TestingPage,

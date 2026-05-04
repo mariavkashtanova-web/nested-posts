@@ -42,19 +42,19 @@
 
   const contextMenuButtons = computed<ContextMenuOption[]>(() => [
     {
-      text: 'Удалить',
+      text: 'Delete',
       action: () => {
         emit('delete');
       },
     },
     {
-      text: 'Добавить дочерний пост',
+      text: 'Add child post',
       action: () => {
         emit('addChild');
       },
     },
     {
-      text: `Отметить ${post.isRead ? 'не' : ''}прочитанным`,
+      text: `Mark as ${post.isRead ? 'un' : ''}read`,
       action: () => {
         emit('isReadToggle');
       },

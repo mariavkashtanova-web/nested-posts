@@ -13,7 +13,7 @@
       class="sticky bottom-5 mt-2.5"
       @click="$router.push('/new')"
     >
-      Добавить новый пост
+      Add new post
     </VButton>
   </div>
 </template>

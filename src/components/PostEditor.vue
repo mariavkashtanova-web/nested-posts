@@ -40,15 +40,15 @@
 <template>
   <VInput
     v-model="newPost.name"
-    placeholder="Введите заголовок поста"
+    placeholder="Enter post title"
   />
   <VTextArea
     v-model="newPost.text"
-    placeholder="Введите текст поста"
+    placeholder="Enter post text"
     class="mb-3 mt-1"
   />
-  <VButton @click="save">Сохранить</VButton>
-  <VButton @click="cancel">Отмена</VButton>
+  <VButton @click="save">Save</VButton>
+  <VButton @click="cancel">Cancel</VButton>
 </template>
 
 <style lang="scss"></style>

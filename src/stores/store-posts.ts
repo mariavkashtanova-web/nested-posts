@@ -35,7 +35,7 @@ export const useStorePosts = defineStore('posts', () => {
     await timeout(300 * Math.random());
     const post = posts.value.get(postId);
 
-    if (!post) throw new Error(`Пост с ID ${postId} не найден`);
+    if (!post) throw new Error(`Post with ID ${postId} not found`);
 
     return post;
   }

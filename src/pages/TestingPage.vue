@@ -13,9 +13,9 @@
 
 <template>
   <VPopover>
-    <template #content>Поповер</template>
+    <template #content>Popover</template>
     <template #switcher="{ show }">
-      <button @click="show">Включись</button>
+      <button @click="show">Show</button>
     </template>
   </VPopover>
 

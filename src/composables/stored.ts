@@ -25,7 +25,7 @@ export function useStoredSet<T>(key: string) {
 export function useStoredMap<T extends Map<unknown, unknown>>(
   key: string,
 ): Ref<T> {
-  const storedStr = useStored(key, '[]'); // какое значение по умолчанию вторым аргументом? Можно использовать пустой массив? Из него эта функция же все равно сделает нормальный пустой Map?
+  const storedStr = useStored(key, '[]'); // what default value for the second argument? can we use an empty array? will this function still make a proper empty Map from it?
 
   const storedMap = ref(new Map(JSON.parse(storedStr.value)) as T);
   watch(

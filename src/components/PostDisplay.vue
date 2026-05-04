@@ -24,13 +24,13 @@
   <br />
   <p>{{ post.text }}</p>
   <div v-if="post.childPostIds.size">
-    <h4>Подробнее об этом:</h4>
+    <h4>Nested posts:</h4>
     <PostList :post-ids="post.childPostIds"></PostList>
   </div>
   <br />
-  <VButton @click="emit('delete', post)">Удалить</VButton>
-  <VButton @click="emit('edit', post)">Редактировать</VButton>
-  <VButton @click="emit('add-child', post)"> Добавить дочерний пост </VButton>
+  <VButton @click="emit('delete', post)">Delete</VButton>
+  <VButton @click="emit('edit', post)">Edit</VButton>
+  <VButton @click="emit('add-child', post)"> Add child post </VButton>
 </template>
 
 <style lang="scss"></style>

@@ -1,7 +1,7 @@
 <script setup lang="ts"></script>
 
 <template>
-  <RouterLink to="/">На главную</RouterLink>
+  <RouterLink to="/">Home</RouterLink>
   <br />
   <router-view />
 </template>
